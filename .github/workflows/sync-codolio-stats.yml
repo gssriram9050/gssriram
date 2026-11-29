@@ -2,8 +2,8 @@ name: Sync portfolio coding statistics
 
 on:
   schedule:
-    # 20:30 UTC = 02:00 IST (Asia/Kolkata, UTC+5:30, no DST), every day
-    - cron: "30 20 * * *"
+    # 18:30 UTC = 00:00 IST (midnight, Asia/Kolkata, UTC+5:30, no DST), every day
+    - cron: "30 18 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
+        id: checkout
         uses: actions/checkout@v7
 
       - name: Fetch Codolio stats, update tagline numbers, append log row
@@ -117,7 +118,7 @@ jobs:
               event = os.environ.get("GITHUB_EVENT_NAME", "")
               actor = clean(os.environ.get("GITHUB_ACTOR", "unknown"), 40)
               if event == "schedule":
-                  trigger, why = "SCHEDULED", "Daily automatic run (2:00 AM IST schedule)"
+                  trigger, why = "SCHEDULED", "Daily automatic run (12:00 AM IST schedule)"
               elif event == "workflow_dispatch":
                   trigger, why = "MANUAL", f"Started manually by {actor} (Run workflow)"
               else:
@@ -390,64 +391,123 @@ jobs:
 
 
 
+          def record_failure(status, details):
+              """Last resort when main() could not finish: leave all content untouched and tell
+              the workflow to record the run with a commit (message only, no log row)."""
+              try:
+                  ctx = run_context()
+              except Exception:
+                  ctx = {"trigger": "UNKNOWN", "why": "", "run": "?",
+                         "now": datetime.now(ZoneInfo("Asia/Kolkata"))}
+              msg = commit_message(status, ctx, None, None, {}, clean(details, 300))
+              open(os.environ["COMMIT_MSG_FILE"], "w", encoding="utf-8").write(msg)
+              open(os.environ["STATUS_FILE"], "w", encoding="utf-8").write(status)
+              open(os.environ["STATUS_FILE"] + ".norow", "w").close()
+              print(f"Result: {status} - {details} (recorded without a log row)")
+
+
           if __name__ == "__main__":
               try:
                   main()
               except LogError as e:
                   print("ERROR: " + str(e), file=sys.stderr)
-                  sys.exit(1)
+                  record_failure("FAILED", str(e))
+              except Exception as e:
+                  traceback.print_exc()
+                  record_failure("UNKNOWN ERROR", f"{type(e).__name__}: {e}")
           PYEOF
           python3 "$RUNNER_TEMP/sync_tagline_stats.py"
 
       - name: Commit and push (only index.html and codolio-sync-log.md)
+        # Runs even if the sync step failed, so every run leaves at least one commit.
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
+          OWNER_ID: ${{ github.repository_owner_id }}
           COMMIT_MSG_FILE: ${{ runner.temp }}/commit_msg.txt
           STATUS_FILE: ${{ runner.temp }}/sync_status.txt
         run: |
           set -euo pipefail
+          DATE="$(TZ=Asia/Kolkata date '+%B %-d, %Y')"
+          NOW="$(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M')"
+          STATUS=""
+          ROWLESS=0
+          # Record the run as an error without touching any content.
+          downgrade() {
+            echo "::warning::$1"
+            STATUS="UNKNOWN ERROR"
+            ROWLESS=1
+            printf '%s\n' "log: coding stats sync error — $DATE" "" "$1" "" \
+              "Trigger: $GITHUB_EVENT_NAME at $NOW IST" "Result: UNKNOWN ERROR" \
+              "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$COMMIT_MSG_FILE"
+            printf '%s' "$STATUS" > "$STATUS_FILE"
+          }
           if [ ! -s "$STATUS_FILE" ] || [ ! -s "$COMMIT_MSG_FILE" ]; then
-            echo "No sync result was recorded; aborting." >&2
-            exit 1
+            downgrade "The sync step ended without recording a result."
+          else
+            STATUS="$(cat "$STATUS_FILE")"
+            if [ -e "$STATUS_FILE.norow" ]; then ROWLESS=1; fi
           fi
-          STATUS="$(cat "$STATUS_FILE")"
-          # Safety net: nothing except these two files may differ from the checkout
-          while IFS= read -r f; do
-            case "$f" in
-              index.html|codolio-sync-log.md|"") ;;
-              *) echo "Unexpected change outside the allowed files: $f" >&2; exit 1 ;;
-            esac
-          done <<< "$(git status --porcelain --untracked-files=all | sed -E 's/^.. //')"
-          if [ "$STATUS" = "UPDATED" ]; then
-            if git diff --quiet -- index.html; then
-              echo "Status UPDATED but index.html is unchanged; aborting." >&2; exit 1
+          if [ "$ROWLESS" = 0 ]; then
+            # Safety net: nothing except these two files may differ from the checkout
+            BAD=""
+            while IFS= read -r f; do
+              case "$f" in
+                index.html|codolio-sync-log.md|"") ;;
+                *) BAD="$f" ;;
+              esac
+            done <<< "$(git status --porcelain --untracked-files=all | sed -E 's/^.. //')"
+            if [ -n "$BAD" ]; then
+              downgrade "Unexpected change outside the allowed files: $BAD"
+            elif [ "$STATUS" = "UPDATED" ] && git diff --quiet -- index.html; then
+              downgrade "Status UPDATED but index.html is unchanged."
+            elif [ "$STATUS" != "UPDATED" ] && ! git diff --quiet -- index.html; then
+              downgrade "index.html was modified on a $STATUS run."
+            elif [ -z "$(git status --porcelain -- codolio-sync-log.md)" ]; then
+              downgrade "The log row was not written."
             fi
-          elif ! git diff --quiet -- index.html; then
-            echo "index.html was modified on a $STATUS run; aborting." >&2; exit 1
           fi
-          if [ -z "$(git status --porcelain -- codolio-sync-log.md)" ]; then
-            echo "The log row was not written; aborting." >&2; exit 1
+          if [ "$ROWLESS" = 1 ]; then
+            # Leave content exactly as checked out; only the commit message records the run.
+            git restore --worktree -- index.html 2>/dev/null || true
+            git restore --worktree -- codolio-sync-log.md 2>/dev/null || true
           fi
           # Author = the repo owner's GitHub account (the noreply address is always
           # linked to the account), so the commit counts as a contribution.
-          ID="$(gh api "users/$OWNER" --jq .id)"
-          [[ "$ID" =~ ^[0-9]+$ ]] || { echo "Could not resolve account id; aborting." >&2; exit 1; }
-          export GIT_AUTHOR_NAME="Sriram G S" GIT_AUTHOR_EMAIL="${ID}+${OWNER}@users.noreply.github.com"
-          export GIT_COMMITTER_NAME="$GIT_AUTHOR_NAME" GIT_COMMITTER_EMAIL="$GIT_AUTHOR_EMAIL"
-          git add -- codolio-sync-log.md
-          if [ "$STATUS" = "UPDATED" ]; then git add -- index.html; fi
-          git commit -F "$COMMIT_MSG_FILE"
-          git push || { git pull --rebase origin "$GITHUB_REF_NAME" && git push; }
+          ID="${OWNER_ID:-}"
+          if ! [[ "$ID" =~ ^[0-9]+$ ]]; then ID="$(gh api "users/$OWNER" --jq .id 2>/dev/null || true)"; fi
+          if [[ "$ID" =~ ^[0-9]+$ ]]; then
+            NAME="Sriram G S"; EMAIL="${ID}+${OWNER}@users.noreply.github.com"
+          else
+            echo "::warning::Could not resolve the owner's account id; using the Actions bot identity."
+            NAME="github-actions[bot]"; EMAIL="41898282+github-actions[bot]@users.noreply.github.com"
+          fi
+          export GIT_AUTHOR_NAME="$NAME" GIT_AUTHOR_EMAIL="$EMAIL"
+          export GIT_COMMITTER_NAME="$NAME" GIT_COMMITTER_EMAIL="$EMAIL"
+          if [ "$ROWLESS" = 1 ]; then
+            git commit --allow-empty -F "$COMMIT_MSG_FILE"
+          else
+            git add -- codolio-sync-log.md
+            if [ "$STATUS" = "UPDATED" ]; then git add -- index.html; fi
+            git commit -F "$COMMIT_MSG_FILE"
+          fi
+          PUSHED=0
+          for attempt in 1 2 3; do
+            if git push; then PUSHED=1; break; fi
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME" || git rebase --abort 2>/dev/null || true
+          done
+          if [ "$PUSHED" != 1 ]; then echo "Push failed after 3 attempts." >&2; exit 1; fi
 
       - name: Fail the run if the sync itself failed
+        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
         env:
           STATUS_FILE: ${{ runner.temp }}/sync_status.txt
         run: |
-          STATUS="$(cat "$STATUS_FILE")"
+          STATUS="$(cat "$STATUS_FILE" 2>/dev/null || echo "UNKNOWN ERROR")"
           case "$STATUS" in
             FAILED|"UNKNOWN ERROR")
-              echo "::error title=Codolio sync $STATUS::Recorded in codolio-sync-log.md; see the first step's log for the reason."
+              echo "::error title=Codolio sync $STATUS::Recorded as a commit (see codolio-sync-log.md or the commit message); see the first step's log for the reason."
               exit 1 ;;
           esac
           echo "Sync result: $STATUS"
