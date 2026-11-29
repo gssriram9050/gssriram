@@ -50,7 +50,7 @@ It is one `index.html` served by GitHub Pages. A scheduled GitHub Actions workfl
 **Automation path**
 
 ```
-⏰ 02:00 IST / manual run
+⏰ 00:00 IST / manual run
         │
         ▼
 📡 Codolio profile API ─► 🧮 Derive 4 totals ─► 🔽 Round down to 10 ─► ⚖️ Compare with tagline
@@ -120,10 +120,10 @@ A scheduled workflow reads the public Codolio profile (`gssriram`) and updates *
 
 | Trigger | Detail |
 |---|---|
-| 🗓️ **Schedule** | Daily at **02:00 IST** (`30 20 * * *` · 20:30 UTC) |
+| 🗓️ **Schedule** | Daily at **12:00 AM IST** (`30 18 * * *` · 18:30 UTC) |
 | 🖱️ **Manual** | Actions → *Sync portfolio coding statistics* → **Run workflow** |
 
-Both run identical logic and differ only in the `Trigger` and `Why it ran` log columns. GitHub may start scheduled runs a few minutes late; the log records the actual start time.
+Both run identical logic and differ only in the `Trigger` and `Why it ran` log columns. GitHub's scheduler is best‑effort and can start runs hours after the scheduled time; the log records the actual start time.
 
 ### 📐 Synchronized Metrics
 
@@ -175,7 +175,7 @@ RESULT: NO CHANGES  →  portfolio untouched · audit row appended
 
 ### 💬 Commit Conventions
 
-Every run commits the log; `index.html` is included only on `UPDATED`. Commits are authored with the repository owner's GitHub noreply address.
+**Every run leaves at least one commit — even when the sync fails.** The log is committed on every run; `index.html` is included only on `UPDATED`. If a run cannot write its log row, it records the failure as a message‑only commit instead. Commits are authored with the repository owner's GitHub noreply address.
 
 | Status | Commit subject |
 |---|---|
@@ -192,6 +192,7 @@ Every run commits the log; `index.html` is included only on `UPDATED`. Commits a
 | 🎯 **Write scope** | Only `index.html` (tagline digits, on `UPDATED`) and `codolio-sync-log.md`; the commit step aborts if any other file differs |
 | 🔒 **Atomic updates** | Nothing is written to `index.html` until every validation passes; failed runs leave it byte‑for‑byte unchanged |
 | ✔️ **Validation** | Aborts on a malformed log, mismatched tagline copies, unexpected API data, or any non‑digit change |
+| 🧯 **Failure handling** | Commit and final‑check steps run even if the sync step crashes; the run is always recorded, content stays untouched, and the run is marked failed |
 | 🔑 **Permissions** | `contents: write` only · concurrent runs are serialized |
 | 🧱 **Runtime** | Pinned `ubuntu-24.04` runner · `actions/checkout@v7` (Node 24) |
 
@@ -229,7 +230,7 @@ Hosted on **GitHub Pages** at [gssriram.live](https://gssriram.live/) (domain de
 |---|---|
 | Portfolio site | Nine sections, responsive layout, certificate modal |
 | SEO & discovery | Open Graph, JSON‑LD, sitemap, robots, `llms.txt` |
-| Daily statistics sync | 02:00 IST schedule + manual trigger, audit log, strict guards |
+| Daily statistics sync | 12:00 AM IST schedule + manual trigger, audit log, strict guards |
 
 ## 🙏 Acknowledgments
 
