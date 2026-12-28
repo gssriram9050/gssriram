@@ -76,7 +76,6 @@ All relay credentials and backend secrets remain strictly server-side and are ne
 - Canonical primary URL (`https://gssriram.live`) across `<link rel="canonical">`, Open Graph, and Twitter Card metadata
 - Structured data (`WebSite`, `ProfilePage`, and `Person`) in JSON-LD
 - `robots.txt`, `sitemap.xml`, and `llms.txt` for search engines and AI crawlers
-- Google Search Console and Zoho domain ownership verification preserved
 
 ## Repository Structure
 
@@ -88,7 +87,6 @@ All relay credentials and backend secrets remain strictly server-side and are ne
 ├── robots.txt                      # Crawler rules & sitemap pointer
 ├── sitemap.xml                     # Canonical route index
 ├── llms.txt                        # AI-readable portfolio summary
-├── zoho-domain-verification.html   # Domain mail verification
 ├── profile.png                     # Profile avatar
 ├── favicon.png                     # Site icon
 ├── resume.pdf                      # Printable resume
