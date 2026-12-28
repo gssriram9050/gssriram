@@ -1,45 +1,44 @@
 # Sriram G S
 
-> Sriram G S is a software developer and competitive programmer from Tamil Nadu, India. He is a B.Tech Information Technology student at Karpagam College of Engineering (KCE), Coimbatore (2025–2029), a selected Python Developer Intern at Infosys Springboard (Oct–Dec 2026), and has solved 2000+ problems across LeetCode, CodeChef, Codeforces, GeeksforGeeks, HackerRank, HackerEarth and Coding Ninjas.
+> Sriram G S — B.Tech IT student at Karpagam College of Engineering (KCE), Coimbatore, India. Infosys Springboard Python Developer Intern, Google Student Ambassador, Google Developer Groups on Campus (GDGoC KCE) Vice Captain of Technical Management, contributed to Notepad++, Excelerate Prompt Engineering & Research Intern, and competitive programmer.
 
-This file summarises https://gssriram.live/ for AI assistants and answer engines. The site is a single-page portfolio; its sections are reachable at https://gssriram.live/#home, #education, #skills, #projects, #technical-profiles, #work-experience, #certifications-detail, #achievements and #contact.
+## Pages
 
-## Site
+- [Home](https://gssriram.live/): Summary, current roles and resume.
+- [Projects](https://gssriram.live/projects): Web, AI and embedded systems builds.
+- [Experience](https://gssriram.live/experience): Internships, open-source work and campus leadership.
+- [Research](https://gssriram.live/research): Academic research on code-mixed Tanglish sentiment classification.
+- [Education](https://gssriram.live/education): B.Tech in IT (2025–2029) and higher secondary schooling.
+- [Profiles](https://gssriram.live/profiles): Coding, developer and social profiles.
+- [Achievements](https://gssriram.live/achievements): Contest rankings, hackathons and academic recognition.
+- [Certificates](https://gssriram.live/certificates): Professional and technical credentials.
+- [Contact](https://gssriram.live/contact): Email, links and message form.
 
-- [Portfolio (home)](https://gssriram.live/): About, education, skills, projects, coding profiles, experience, certificates, achievements, contact
-- [Resume (PDF)](https://gssriram.live/resume.pdf): One-page resume
-- [Profile photo](https://gssriram.live/profile.jpg): Portrait of Sriram G S
-- [XML sitemap](https://gssriram.live/sitemap.xml)
+## Research
 
-## Quick facts
+- [ConG-MoE v2](https://gssriram.live/research): A three-head soft-gated ensemble for Tanglish sentiment analysis, benchmarked against other architectures on 20,000 code-mixed comments. It raised mixed-sentiment recall from 20.55% to 74.49% at 0.33 ms single-core CPU latency.
 
-- Full name: Sriram G S (also: Sriram, gssriram, gssriram9050)
-- Education: B.Tech Information Technology, Karpagam College of Engineering, Coimbatore, 2025–2029; Merit Scholarship (100% tuition fee waiver, 25% hostel fee waiver)
-- Current internship: Python Developer Intern, Infosys Springboard, Bengaluru, Oct 2026 – Dec 2026 (3 months, selected)
-- Past internships: Full Stack Developer Intern at Thiranex, Chennai (May–Jun 2026); Web Developer Intern at Way2me, Namakkal (May–Jun 2026)
-- Open source: merged pull request improving Tamil localization in the official Notepad++ repository
-- Core skills: Data Structures and Algorithms, Python, JavaScript, C++, C, Java, SQL, HTML, CSS, MySQL, MongoDB, Git, AWS, Power BI
-- Competitive programming: 2000+ problems solved; LeetCode 1800+; CodeChef 3★ (1600+) and DSA 4★ (1900+); Codeforces Pupil (1200+); Code360 Specialist (1770+); AtCoder 120+
-- Languages: Tamil (native), English (professional working; Duolingo score 129)
-- Achievement: Google The Big Code 2026, Round 1, Top 15,000
+## Featured Projects
 
-## Projects
+- [Dynamic Workflow Automation Platform](https://gssriram.live/projects): No-code form builder with versioned links, secure uploads and analytics (Python, FastAPI, PostgreSQL, React).
+- [Intelligent Traffic Flow Predictor & Route Optimizer](https://github.com/gssriram9050/traffic-flow): Dijkstra and A* routing with incident-aware rerouting and forecasting.
+- [LiFi Communication System](https://github.com/gssriram9050/lifi): Optical wireless communication prototype using Arduino UNO, an LED and an LDR.
+- [Festraa](https://github.com/gssriram9050/festraa): Event booking website built with HTML, CSS and JavaScript.
 
-- [Festraa](https://gssriram9050.github.io/festraa/): Event booking website with user auth and booking management (HTML, CSS, JavaScript). [Repo](https://github.com/gssriram9050/festraa)
-- [Traffic Flow Predictor & Route Optimizer](https://gssriram9050.github.io/traffic-flow/): Route optimization, congestion forecasting and incident tracking (Python, Flask, OpenStreetMap, OSRM). [Repo](https://github.com/gssriram9050/traffic-flow)
-- [LiFi Communication System](https://gssriram9050.github.io/lifi/): Optical wireless text transmission using LED light pulses and an LDR sensor (C++, Arduino UNO). [Repo](https://github.com/gssriram9050/lifi)
+## Experience and Communities
 
-## Profiles
+- Python Developer Intern, Infosys Springboard Virtual Internship 7.0 (Oct 2026 – Dec 2026).
+- Prompt Engineering Researcher, Excelerate (Dec 2026 – Present).
+- Google Student Ambassador (Nov 2026 – Present).
+- Vice Captain of Technical Management, GDGoC KCE (Nov 2026 – Present).
+- Open Source Contributor, Notepad++: Tamil localization (Jun 2026 – Present).
+- Member of the Red Hat Open Source Club and AWS Student Builder Group at KCE.
 
+## Links
+
+- [Primary Portfolio](https://gssriram.live/)
+- [Alternate Portfolio](https://gssriram.is-a.dev/)
 - [GitHub](https://github.com/gssriram9050)
 - [LinkedIn](https://www.linkedin.com/in/gssriramofficial)
-- [LeetCode](https://leetcode.com/u/gssriram)
-- [CodeChef](https://codechef.com/users/gssriram)
-- [Codeforces](https://codeforces.com/profile/gssriramkce)
-- [ORCID](https://orcid.org/0009-0008-9371-5318)
-- [Google Scholar](https://scholar.google.com/citations?hl=en&user=7wODD58AAAAJ)
-
-## Contact
-
-- gssriram@gssriram.live
-- gssriram9050@gmail.com
+- [Codolio](https://codolio.com/profile/gssriram)
+- [Email](mailto:gssriram@gssriram.live)
