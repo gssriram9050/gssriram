@@ -17,9 +17,6 @@ B.Tech Information Technology · Karpagam College of Engineering
 
 </div>
 
-> [!NOTE]
-> This repository is a **showcase and architecture overview** of my personal portfolio. It is not a reusable starter template or a setup guide for others.
-
 ---
 
 ## Overview
