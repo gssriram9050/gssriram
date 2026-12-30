@@ -2,100 +2,128 @@
 
 # Sriram G S
 
-**Software Developer & Competitive Programmer**<br>
-B.Tech Information Technology · Karpagam College of Engineering
+**Software Developer & Competitive Programmer**
 
-[![Primary](https://img.shields.io/badge/Primary-gssriram.live-191919?style=for-the-badge)](https://gssriram.live)
-[![Alternate](https://img.shields.io/badge/Alternate-gssriram.is--a.dev-191919?style=for-the-badge)](https://gssriram.is-a.dev)
+[gssriram.live](https://gssriram.live) · [gssriram.is-a.dev](https://gssriram.is-a.dev)
 
-![HTML5](https://img.shields.io/badge/HTML5-191919?style=flat-square&logo=html5)
-![CSS3](https://img.shields.io/badge/CSS3-191919?style=flat-square&logo=css)
-![JavaScript](https://img.shields.io/badge/JavaScript-191919?style=flat-square&logo=javascript)
-![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-191919?style=flat-square&logo=cloudflarepages)
-![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-191919?style=flat-square&logo=cloudflareworkers)
-![Apps Script](https://img.shields.io/badge/Apps_Script-191919?style=flat-square&logo=googleappsscript)
+[![Live Site](https://img.shields.io/badge/Live_Site-gssriram.live-2383E2?style=for-the-badge&labelColor=191919&logo=cloudflare&logoColor=F38020)](https://gssriram.live)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-Contact_API-222222?style=for-the-badge&labelColor=191919&logo=cloudflareworkers&logoColor=F38020)](https://gssriram.live/contact)
+[![Stack](https://img.shields.io/badge/Stack-HTML5_·_CSS3_·_JS-222222?style=for-the-badge&labelColor=191919&logo=javascript&logoColor=F7DF1E)](https://gssriram.live/skills)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Personal_Showcase-222222?style=for-the-badge&labelColor=191919&logo=github&logoColor=ECECEC)](https://github.com/gssriram9050/gssriram)
 
 </div>
 
 ---
 
-## Overview
+## 🧭 Overview
 
-A dark, editorial portfolio on a `#191919` canvas, set in Inter. Built with hand-authored HTML, CSS, and vanilla JavaScript — zero frameworks, zero build step, and static edge delivery on Cloudflare Pages.
+A fast, zero-build static single-page portfolio built on a minimal `#191919` dark editorial canvas with clean slash-based routing across ten views. It pairs structured JSON-LD SEO metadata (`ProfilePage`, `Person`, and `WebSite`) with an origin-locked Cloudflare Workers contact relay backed by Google Apps Script.
 
-| Portfolio | Role | URL |
-|---|---|---|
-| **Primary** | Canonical personal portfolio & domain | [https://gssriram.live](https://gssriram.live) |
-| **Alternate** | Developer mirror portfolio | [https://gssriram.is-a.dev](https://gssriram.is-a.dev) |
+## 🗺️ Routes (10 Pages)
 
-## Routes
+| # | Route | Section | Description |
+|---:|---|---|---|
+| 1 | `/` | **About Me** | Hero summary, current roles, and resume download |
+| 2 | `/education` | **Education** | Academic qualifications, CGPA, scholarships, and schooling |
+| 3 | `/skills` | **Skills** | Grouped technical capabilities with inline SVG logo-backed badges |
+| 4 | `/research` | **Research** | Published and applied research work with repository and live links |
+| 5 | `/projects` | **Projects** | Full-stack, algorithmic, and embedded systems builds |
+| 6 | `/experience` | **Experience** | Internships, open-source contributions, and campus leadership |
+| 7 | `/profiles` | **Profiles** | Searchable and filterable coding, engineering, and community hubs |
+| 8 | `/achievements` | **Achievements** | Competitive programming rankings, hackathons, and awards |
+| 9 | `/certificates` | **Certificates** | Tier-filtered credentials with search and verification modal |
+| 10 | `/contact` | **Contact** | Direct email, resume preview, and Worker-backed message form |
 
-One document, nine clean URLs. A client-side router swaps views and updates `document.title` and `<link rel="canonical">` dynamically.
+## 🛠️ Tech Stack
 
-| Route | View |
-|---|---|
-| `/` | Home & summary |
-| `/education` | Education |
-| `/research` | Research |
-| `/projects` | Projects |
-| `/experience` | Experience & leadership |
-| `/profiles` | Coding, engineering & community profiles (with search & category filters) |
-| `/achievements` | Achievements |
-| `/certificates` | Certifications (with search, tier filters & verification modal) |
-| `/contact` | Contact details & message form |
+**Frontend**
 
-`_redirects` serves every clean route on Cloudflare Pages and permanently redirects `/about` to `/`. Unknown paths fall back to a matching dark `404.html` that redirects visitors home.
+![HTML5](https://img.shields.io/badge/HTML5-222222?style=flat-square&labelColor=191919&logo=html5&logoColor=E34F26)
+![CSS3](https://img.shields.io/badge/CSS3-222222?style=flat-square&labelColor=191919&logo=css&logoColor=2684FF)
+![Vanilla JavaScript](https://img.shields.io/badge/Vanilla_JavaScript-222222?style=flat-square&labelColor=191919&logo=javascript&logoColor=F7DF1E)
+![Inline SVGs](https://img.shields.io/badge/Inline_SVGs-222222?style=flat-square&labelColor=191919&logo=svg&logoColor=FFB13B)
 
-## Architecture
+**Hosting & Backend**
 
-```mermaid
-flowchart LR
-    V([Visitor]) --> P[Cloudflare Pages<br/>static site]
-    P -->|HTTPS POST| W[Cloudflare Worker<br/>origin check & validation]
-    W -->|server-side relay| A[Google Apps Script<br/>mail relay]
-    A --> O([Owner alert])
-    A --> R([Auto-reply to sender])
-    P -.->|fallback| M([Visitor's mail app via mailto:])
-```
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-222222?style=flat-square&labelColor=191919&logo=cloudflareworkers&logoColor=F38020)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages_/_Static_Assets-222222?style=flat-square&labelColor=191919&logo=cloudflarepages&logoColor=F38020)
+![Google Apps Script](https://img.shields.io/badge/Google_Apps_Script-222222?style=flat-square&labelColor=191919&logo=googleappsscript&logoColor=4285F4)
 
-## Contact Pipeline
+**SEO & Standards**
 
-| Layer | Responsibility |
-|---|---|
-| **Frontend** | Client-side validation, sending/status feedback rendered strictly as plain text, and automatic `mailto:` fallback if delivery fails |
-| **Cloudflare Worker** | Validates origin, handles CORS preflight, enforces field limits and email format, and forwards submissions server-side |
-| **Apps Script** | Delivers owner notifications and sender auto-replies while preserving email threading |
+![JSON-LD Schema](https://img.shields.io/badge/JSON--LD_Schema-222222?style=flat-square&labelColor=191919&logo=json&logoColor=ECECEC)
+![Open Graph](https://img.shields.io/badge/Open_Graph-222222?style=flat-square&labelColor=191919&logo=opengraph&logoColor=5AA9F2)
+![Twitter Cards](https://img.shields.io/badge/Twitter_Cards-222222?style=flat-square&labelColor=191919&logo=x&logoColor=ECECEC)
+![Sitemap XML](https://img.shields.io/badge/Sitemap_XML-222222?style=flat-square&labelColor=191919&logo=googlesearchconsole&logoColor=4285F4)
+![robots.txt](https://img.shields.io/badge/robots.txt-222222?style=flat-square&labelColor=191919&logo=w3c&logoColor=5AA9F2)
+![_redirects](https://img.shields.io/badge/_redirects-222222?style=flat-square&labelColor=191919&logo=cloudflare&logoColor=F38020)
 
-All relay credentials and backend secrets remain strictly server-side and are never shipped to the client or committed to this repository.
+## ✨ Key Features
 
-## SEO & Discoverability
+- **Clean Slash-URL SPA Routing** — Client-side History API router serving 10 views from a single document, backed by `_redirects` rules and legacy hash compatibility.
+- **Minimal `#191919` Dark Aesthetic** — High-contrast editorial typography (`Inter`) on `#191919` / `#202020` surfaces with hairline dividers and subtle hover borders.
+- **Inline SVG Skill Pills** — Zero-dependency, instant-loading SVG icons across grouped skill categories on `/skills`.
+- **Custom `404.html` Fallback** — Matching dark error page with an automatic timed redirect back to `/`.
+- **Dynamic Per-Route Metadata** — Updates `<title>` and `<link rel="canonical">` (`https://gssriram.live/...`) on every route transition alongside `ProfilePage`, `Person`, and `WebSite` JSON-LD.
+- **Origin-Locked Contact API** — Client-side validation and plain-text status handling wired to a Cloudflare Worker with CORS origin enforcement, Apps Script delivery, and automatic `mailto:` fallback.
 
-- Canonical primary URL (`https://gssriram.live`) across `<link rel="canonical">`, Open Graph, and Twitter Card metadata
-- Structured data (`WebSite`, `ProfilePage`, and `Person`) in JSON-LD
-- `robots.txt`, `sitemap.xml`, and `llms.txt` for search engines and AI crawlers
-
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
-.
-├── index.html                      # Single-document app (views, styles, router, contact client)
-├── 404.html                        # Dark fallback page
-├── _redirects                      # Cloudflare Pages clean-route rules
-├── robots.txt                      # Crawler rules & sitemap pointer
-├── sitemap.xml                     # Canonical route index
-├── llms.txt                        # AI-readable portfolio summary
-├── profile.png                     # Profile avatar
-├── favicon.png                     # Site icon
-├── resume.pdf                      # Printable resume
-└── README.md                       # Architecture showcase
+gssriram/
+├── index.html      # Single-document SPA (views, styles, inline SVGs, router, contact client)
+├── 404.html        # Matching dark 404 fallback page with redirect
+├── _redirects      # Clean-route rewrite rules and /about -> / redirect
+├── sitemap.xml     # Canonical XML index of all 10 routes
+├── robots.txt      # Search crawler directives and sitemap location
+├── llms.txt        # Plain-text structured site summary
+├── profile.png     # Portfolio profile image
+├── favicon.png     # Site favicon
+├── resume.pdf      # Downloadable PDF resume
+└── README.md       # Project documentation
 ```
+
+## 🔄 Workflow
+
+```text
+Development & Deployment
+------------------------
+Edit index.html / assets
+        │
+        ▼
+Git Commit & Push (main)
+        │
+        ▼
+Cloudflare Workers Builds
+        │
+        ▼
+Live on https://gssriram.live
+
+
+Contact Form Flow
+-----------------
+Browser (/contact)
+        │
+        ▼  POST
+contact-form Worker (Origin CORS + Validation)
+        │
+        ▼  Server-side Relay
+Google Apps Script Relay
+        │
+        ▼
+Inbox (Owner Notification + Sender Auto-Reply)
+```
+
+## 🔗 Links & Credits
+
+- **Primary Portfolio**: [https://gssriram.live](https://gssriram.live)
+- **Alternate Mirror**: [https://gssriram.is-a.dev](https://gssriram.is-a.dev)
+- **GitHub**: [https://github.com/gssriram9050](https://github.com/gssriram9050)
 
 ---
 
 <div align="center">
 
-[Primary (`gssriram.live`)](https://gssriram.live) · [Alternate (`gssriram.is-a.dev`)](https://gssriram.is-a.dev) · [GitHub](https://github.com/gssriram9050) · [LinkedIn](https://linkedin.com/in/gssriramofficial) · [Codolio](https://codolio.com/profile/gssriram)
-
-© Sriram G S
+© Sriram G S · 2026
 
 </div>
