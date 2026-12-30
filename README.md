@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./profile.png" alt="Sriram G S Logo" width="96" />
+
 # Sriram G S
 
 **Software Developer & Competitive Programmer**
