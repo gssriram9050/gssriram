@@ -1234,6 +1234,18 @@
       #page-contact .doc-btn { align-self:center; margin-top:10px; text-decoration:none; flex:none; display:inline-flex; align-items:center; gap:0.4rem; padding:0.35rem 0.75rem; font-size:0.8125rem; font-weight:500; line-height:1.2; border-radius:6px; background:rgba(255,255,255,0.03); color:#d4d4d4!important; border:1px solid rgba(255,255,255,0.14); transition:background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
       #page-contact .doc-btn svg { width:14px; height:14px; flex:none; }
       #page-contact .doc-btn:hover, #page-contact .doc-btn:focus-visible { background:rgba(35,131,226,0.16); border-color:rgba(35,131,226,0.55); color:#ffffff!important; }
+
+      /* ===== Education full row-height logo framing ===== */
+      #page-education .tile>div { align-items:stretch!important; gap:18px!important; }
+      #page-education .edu-logo-link { flex:none; align-self:stretch; display:flex; align-items:center; justify-content:center; width:76px; padding:2px; text-decoration:none; }
+      #page-education .edu-logo-link .lg { width:100%!important; height:100%!important; min-height:72px; display:flex; align-items:center; justify-content:center; }
+      #page-education .edu-logo-link .lg img { width:100%; height:100%; max-width:72px; max-height:72px; object-fit:contain; display:block; }
+      @media (max-width:600px) {
+        #page-education .tile>div { gap:14px!important; }
+        #page-education .edu-logo-link { width:62px; }
+        #page-education .edu-logo-link .lg { min-height:58px; }
+        #page-education .edu-logo-link .lg img { max-width:58px; max-height:58px; }
+      }
     </style>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 </head>
@@ -1482,33 +1494,33 @@
             <div class="space-y-6 tiles">
               <div class="edu-item tile">
                 <div class="flex items-start gap-3">
-                  <a href="https://kce.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Karpagam College of Engineering website" style="flex:none;text-decoration:none"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="2" width="4.2" height="4.2" rx="1" fill="#4A90A8"/><rect x="2" y="9" width="4.2" height="4.2" rx="1" fill="#D96B27"/><rect x="7.5" y="14.5" width="4.2" height="4.2" rx="1" fill="#4A90A8"/><rect x="11.2" y="8.5" width="3.8" height="13.5" rx="1.1" fill="#D96B27"/><path d="M14.2 15.2l4.8-5.6c.4-.5 1.1-.5 1.6-.1l.7.6c.5.4.5 1.1.1 1.6L17.3 16l4.3 4.3c.4.4.4 1.1 0 1.6l-.7.6c-.5.4-1.2.4-1.6-.1l-5.1-5.2v-2z" fill="#D96B27"/></svg></span></a>
+                  <a class="edu-logo-link" href="https://kce.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Karpagam College of Engineering website"><span class="lg" aria-hidden="true"><img src="/assets/kce-logo.png" alt="" width="384" height="384" loading="eager" decoding="async" /></span></a>
                   <div id="education-1" class="flex-1">
                     <h2><a href="https://kce.ac.in/" target="_blank" rel="noopener noreferrer" style="color:inherit!important;text-decoration:none">Karpagam College of Engineering</a></h2><br /><span style="opacity: 0.9"
-                      >B.Tech in Information Technology</span
-                    ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">2025 - 2029</span>
+                      >Bachelor of Technology - BTech, Information Technology</span
+                    ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">Aug 2025 – Present</span>
                   <span class="sub note">CGPA: 8.45/10 | Merit Scholarship: 100% Tuition Fee Waiver + 25% Hostel Fee Waiver</span></div>
                 </div>
               </div>
               <div class="edu-item tile">
                 <div class="flex items-start gap-3">
-                  <a href="https://m.facebook.com/Svmhss.Prp/" target="_blank" rel="noopener noreferrer" aria-label="Sri Venkateswara Matriculation Higher Secondary School page" style="flex:none;text-decoration:none"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.5v6c0 5 3.2 8.7 7.5 10 4.3-1.3 7.5-5 7.5-10v-6L12 2.5z" fill="#252525" stroke="#A78BFA" stroke-width="1.6" stroke-linejoin="round"/><text x="12" y="13.8" text-anchor="middle" fill="#ECECEC" font-family="Inter,ui-sans-serif,sans-serif" font-size="5.6" font-weight="700" letter-spacing="0.3">SVM</text></svg></span></a>
+                  <a class="edu-logo-link" href="https://m.facebook.com/Svmhss.Prp/" target="_blank" rel="noopener noreferrer" aria-label="Sri Venkateswara Matriculation Higher Secondary School page"><span class="lg" aria-hidden="true"><img src="/assets/svm-logo.png" alt="" width="384" height="384" loading="eager" decoding="async" /></span></a>
                   <div id="education-2" class="flex-1">
                     <h2><a href="https://m.facebook.com/Svmhss.Prp/" target="_blank" rel="noopener noreferrer" style="color:inherit!important;text-decoration:none">Sri Venkateswara Matriculation Higher Secondary School</a></h2><br /><span
                       style="opacity: 0.9"
                       >HSC</span
-                    ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">2023 - 2025</span>
+                    ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">Jun 2023 – Mar 2025</span>
                   <span class="sub note">94.67% | 100/100 in Computer Science in both 11th &amp; 12th grades | Engineering Cutoff: 187.5/200</span></div>
                 </div>
               </div>
               <div class="edu-item tile">
                 <div class="flex items-start gap-3">
-                  <a href="https://www.venganarvajramschool.com/" target="_blank" rel="noopener noreferrer" aria-label="Venganar Vajram Matriculation Higher Secondary School website" style="flex:none;text-decoration:none"><span class="lg" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10.2" stroke="#5B4FCF" stroke-width="1.8"/><path d="M6.2 7.8L11.4 9.1V7.7L6.5 6.4Z" fill="#2488D8"/><path d="M17.8 7.8L12.6 9.1V7.7L17.5 6.4Z" fill="#2488D8"/><path d="M6 8.8c2.2.1 4.2.7 5.7 1.8v7.6c-1.5-1-3.5-1.6-5.7-1.7V8.8z" fill="#1649A8"/><path d="M18 8.8c-2.2.1-4.2.7-5.7 1.8v7.6c1.5-1 3.5-1.6 5.7-1.7V8.8z" fill="#1649A8"/><path d="M7.6 11.4l1.2 3.1 1.2-2.7" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11.8l1.2 2.7 1.2-3.1" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                  <a class="edu-logo-link" href="https://www.venganarvajramschool.com/" target="_blank" rel="noopener noreferrer" aria-label="Venganar Vajram Matriculation Higher Secondary School website"><span class="lg" aria-hidden="true"><img src="/assets/vv-logo.png" alt="" width="384" height="384" loading="eager" decoding="async" /></span></a>
                   <div id="education-3" class="flex-1">
                     <h2><a href="https://www.venganarvajramschool.com/" target="_blank" rel="noopener noreferrer" style="color:inherit!important;text-decoration:none">Venganar Vajram Matriculation Higher Secondary School</a></h2><br /><span
                       style="opacity: 0.9"
                       >SSLC</span
-                    ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">2022 - 2023</span>
+                    ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">Jun 2022 – Apr 2023</span>
 <span class="sub note" style="color: #a3a3a3; font-size: 0.875rem">87.80%</span></div>
                 </div>
               </div>
