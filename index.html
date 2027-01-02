@@ -1236,14 +1236,15 @@
       #page-contact .doc-btn:hover, #page-contact .doc-btn:focus-visible { background:rgba(35,131,226,0.16); border-color:rgba(35,131,226,0.55); color:#ffffff!important; }
 
       /* ===== Education full row-height logo framing ===== */
-      #page-education .tile>div { align-items:stretch!important; gap:18px!important; }
-      #page-education .edu-logo-link { flex:none; align-self:stretch; display:flex; align-items:center; justify-content:center; width:76px; padding:2px; text-decoration:none; }
+      #page-education .tile>div { flex-wrap:nowrap!important; align-items:stretch!important; gap:18px!important; }
+      #page-education .tile>div>div { flex:1 1 0%; min-width:0; }
+      #page-education .edu-logo-link { flex:0 0 76px; flex-shrink:0; align-self:stretch; display:flex; align-items:center; justify-content:center; width:76px; padding:2px; text-decoration:none; }
       #page-education .edu-logo-link .lg { width:100%!important; height:100%!important; min-height:72px; display:flex; align-items:center; justify-content:center; }
-      #page-education .edu-logo-link .lg img { width:100%; height:100%; max-width:72px; max-height:72px; object-fit:contain; display:block; }
+      #page-education .edu-logo-link .lg img { width:100%; height:auto; max-width:72px; max-height:72px; aspect-ratio:1/1; object-fit:contain; display:block; }
       @media (max-width:600px) {
         #page-education .tile>div { gap:14px!important; }
-        #page-education .edu-logo-link { width:62px; }
-        #page-education .edu-logo-link .lg { min-height:58px; }
+        #page-education .edu-logo-link { flex:0 0 clamp(54px,14vw,62px); width:clamp(54px,14vw,62px); }
+        #page-education .edu-logo-link .lg { min-height:54px; }
         #page-education .edu-logo-link .lg img { max-width:58px; max-height:58px; }
       }
     </style>
@@ -1499,7 +1500,7 @@
                     <h2><a href="https://kce.ac.in/" target="_blank" rel="noopener noreferrer" style="color:inherit!important;text-decoration:none">Karpagam College of Engineering</a></h2><br /><span style="opacity: 0.9"
                       >Bachelor of Technology - BTech, Information Technology</span
                     ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">Aug 2025 – Present</span>
-                  <span class="sub note">CGPA: 8.45/10 | Merit Scholarship: 100% Tuition Fee Waiver + 25% Hostel Fee Waiver</span></div>
+                  <span class="sub note">CGPA: 8.45/10</span></div>
                 </div>
               </div>
               <div class="edu-item tile">
@@ -1510,7 +1511,7 @@
                       style="opacity: 0.9"
                       >HSC</span
                     ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">Jun 2023 – Mar 2025</span>
-                  <span class="sub note">94.67% | 100/100 in Computer Science in both 11th &amp; 12th grades | Engineering Cutoff: 187.5/200</span></div>
+                  <span class="sub note">Percentage: 94.67%</span></div>
                 </div>
               </div>
               <div class="edu-item tile">
@@ -1521,7 +1522,7 @@
                       style="opacity: 0.9"
                       >SSLC</span
                     ><br /><span class="when" style="color: #6b7280; font-size: 0.875rem">Jun 2022 – Apr 2023</span>
-<span class="sub note" style="color: #a3a3a3; font-size: 0.875rem">87.80%</span></div>
+<span class="sub note">Percentage: 87.80%</span></div>
                 </div>
               </div>
             </div>
